@@ -24,7 +24,7 @@ export const DEFAULT_PARAMETERS: SketchParameters = {
   zeroColorHex: "#34476E",
   residueColorHexes: ["#F4F1EA", "#F2545B", "#8FC9E8", "#F6B65A"],
 
-  arrangement: "crystal",
+  arrangement: "triangle",
   rowCount: 64,
   figureScale: 0.92,
 

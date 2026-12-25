@@ -68,6 +68,7 @@ describe("時間", () => {
   it("一巡すると、60°回っていても最初の絵に戻る", () => {
     const params = {
       ...DEFAULT_PARAMETERS,
+      arrangement: "crystal" as const,
       rowCount: 16,
       figureScale: 0.9137,
     };
