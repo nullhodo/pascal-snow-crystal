@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+
+# Build / test artifacts
+dist
+coverage
+.vite
+*.tsbuildinfo
+
+# Rendered images & videos (keep the folder itself)
+output/*
+!output/.gitkeep
+
+# Local env files
+.env*.local
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
