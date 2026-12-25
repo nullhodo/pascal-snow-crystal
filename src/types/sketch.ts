@@ -16,6 +16,8 @@ export interface Palette {
 /** crystal: 三角形を6枚つなげた六角形 / triangle: 三角形1枚 */
 export type Arrangement = "crystal" | "triangle";
 export type CellShape = "hexagon" | "circle";
+/** value: 二項係数そのもの / residue: 割った余り */
+export type NumberMode = "none" | "value" | "residue";
 
 /** JSONに保存し、元に戻す・やり直すの対象になる値 */
 export interface SketchParameters {
@@ -33,6 +35,7 @@ export interface SketchParameters {
   modulusCount: number;
 
   cellShape: CellShape;
+  numberMode: NumberMode;
   cellScale: number;
   residueSizeContrast: number;
   zeroCellScale: number;
@@ -55,7 +58,7 @@ export type NumericParamKey = {
     : never;
 }[keyof SketchParameters];
 
-export type ChoiceParamKey = "arrangement" | "cellShape";
+export type ChoiceParamKey = "arrangement" | "cellShape" | "numberMode";
 export type ControlKey = NumericParamKey | ChoiceParamKey;
 export type RandomTargetKey = ControlKey | "paletteColors";
 export type RandomTargets = Partial<Record<RandomTargetKey, boolean>>;

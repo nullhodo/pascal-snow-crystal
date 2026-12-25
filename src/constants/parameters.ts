@@ -18,6 +18,11 @@ export const MAX_HISTORY_DEPTH = 50;
 /** デバッグ表示で余りの数字を書く、マスの間隔の下限 (px) */
 export const DEBUG_NUMBER_MIN_SPACING = 17;
 
+/** 数字の書体。操作パネルと同じものを使う */
+export const NUMBER_FONT_FAMILY = '"Zen Maru Gothic", sans-serif';
+/** これより小さくなる数字は、読めないので書かない (px) */
+export const MIN_NUMBER_FONT_SIZE = 4;
+
 export const DEFAULT_PARAMETERS: SketchParameters = {
   paletteIndex: 0,
   backgroundColorHex: "#10182B",
@@ -32,6 +37,7 @@ export const DEFAULT_PARAMETERS: SketchParameters = {
   modulusCount: 6,
 
   cellShape: "hexagon",
+  numberMode: "none",
   cellScale: 0.92,
   residueSizeContrast: 0.35,
   zeroCellScale: 0.18,

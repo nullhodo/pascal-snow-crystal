@@ -1,4 +1,7 @@
-import { DEBUG_NUMBER_MIN_SPACING } from "../constants/parameters";
+import {
+  DEBUG_NUMBER_MIN_SPACING,
+  NUMBER_FONT_FAMILY,
+} from "../constants/parameters";
 import type { SketchParameters } from "../types/sketch";
 import type { CellPainter } from "./cellPainter";
 import {
@@ -7,6 +10,36 @@ import {
   getFigureAngle,
 } from "./cells";
 import { drawGrain } from "./grain";
+import { forEachNumber } from "./numbers";
+
+/** マスに数字を書く */
+function drawNumbers(
+  context: CanvasRenderingContext2D,
+  params: SketchParameters,
+  width: number,
+  height: number,
+  timeMs: number,
+): void {
+  context.save();
+  context.textAlign = "center";
+  context.textBaseline = "alphabetic";
+  let lastFontSize = 0;
+  forEachNumber(
+    params,
+    width,
+    height,
+    timeMs,
+    (x, y, text, fontSize, color) => {
+      if (fontSize !== lastFontSize) {
+        context.font = `700 ${fontSize}px ${NUMBER_FONT_FAMILY}`;
+        lastFontSize = fontSize;
+      }
+      context.fillStyle = color;
+      context.fillText(text, x, y);
+    },
+  );
+  context.restore();
+}
 
 /** 作品を1枚描く。同じ引数なら、いつも同じ絵になる */
 export function renderArtwork(
@@ -27,6 +60,9 @@ export function renderArtwork(
     width,
     height,
   );
+  if (params.numberMode !== "none") {
+    drawNumbers(context, params, width, height, timeMs);
+  }
   if (params.grainEnabled) {
     drawGrain(context, width, height, params.grainIntensity);
   }
@@ -80,6 +116,8 @@ export function renderDebug(
 
   context.restore();
 
+  // 作品の数字と重なるときは書かない
+  if (params.numberMode !== "none") return;
   if (spacing < DEBUG_NUMBER_MIN_SPACING) return;
   context.save();
   context.font = `700 ${Math.min(16, spacing * 0.5)}px sans-serif`;

@@ -132,6 +132,19 @@ export const CONTROL_GROUPS: ControlGroup[] = [
         isRandomByDefault: true,
       },
       {
+        kind: "choice",
+        key: "numberMode",
+        label: "数字",
+        tooltip:
+          "三角形の数か、割った余りをマスに書く。小さくて読めない数字は出ないので、段数を減らして使う",
+        options: [
+          { value: "none", label: "なし" },
+          { value: "value", label: "元の数" },
+          { value: "residue", label: "余り" },
+        ],
+        isRandomByDefault: false,
+      },
+      {
         kind: "slider",
         key: "cellScale",
         label: "大きさ",

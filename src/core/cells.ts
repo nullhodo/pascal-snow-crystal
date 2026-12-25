@@ -11,7 +11,7 @@ import { getStageState } from "./timeline";
 /** 六角形の内接円の半径 ÷ 外接円の半径 */
 export const CIRCLE_RATIO = Math.sqrt(3) / 2;
 /** これより小さいマスは描かない (px) */
-const MIN_VISIBLE_RADIUS = 0.05;
+export const MIN_VISIBLE_RADIUS = 0.05;
 
 /** colorIndex は、余り0なら0、余りrなら 1 から色数までの番号 */
 type CellVisitor = (
@@ -21,6 +21,10 @@ type CellVisitor = (
   angle: number,
   colorIndex: number,
   residue: number,
+  /** 余りによる大小を除いた、マス本来の半径 */
+  baseRadius: number,
+  /** 余りの表での位置 */
+  tableIndex: number,
 ) => void;
 
 /** シードとマスの番号から、0以上1未満の値を決める */
@@ -114,7 +118,7 @@ function getResidueScale(
 
 const easeInOut = (value: number) => value * value * (3 - 2 * value);
 
-/** ある時刻に見えるマスを、すべて順に渡す */
+/** ある時刻のマスを順に渡す。縮みきったものは除く。余り0の半径は0もありうる */
 export function forEachVisibleCell(
   params: SketchParameters,
   width: number,
@@ -148,19 +152,19 @@ export function forEachVisibleCell(
     const residue = (isNext ? nextTable : currentTable)[
       layout.tableIndex[cell]
     ];
-    const radius =
-      fullRadius *
-      getResidueScale(params, residue, modulus) *
-      easeInOut(Math.abs(progress * 2 - 1));
-    if (radius < MIN_VISIBLE_RADIUS) continue;
+    const appearingRadius =
+      fullRadius * easeInOut(Math.abs(progress * 2 - 1));
+    if (appearingRadius < MIN_VISIBLE_RADIUS) continue;
 
     visit(
       width / 2 + layout.x[cell] * cos - layout.y[cell] * sin,
       height / 2 + layout.x[cell] * sin + layout.y[cell] * cos,
-      radius,
+      appearingRadius * getResidueScale(params, residue, modulus),
       baseAngle + (progress * Math.PI) / 3,
       residue === 0 ? 0 : 1 + ((residue - 1) % colorCount),
       residue,
+      appearingRadius * params.cellScale,
+      layout.tableIndex[cell],
     );
   }
 }

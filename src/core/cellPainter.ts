@@ -1,6 +1,6 @@
 import type { SketchParameters } from "../types/sketch";
 import { hexToRgb } from "../utils/color";
-import { forEachVisibleCell } from "./cells";
+import { MIN_VISIBLE_RADIUS, forEachVisibleCell } from "./cells";
 import { getCellLayout } from "./layout";
 
 /** 1マスあたりの値: x, y, 半径, 角度, 赤, 緑, 青 */
@@ -133,6 +133,7 @@ export class CellPainter {
       height,
       timeMs,
       (x, y, radius, angle, colorIndex) => {
+        if (radius < MIN_VISIBLE_RADIUS) return;
         const color = colors[colorIndex];
         values[offset] = x;
         values[offset + 1] = y;

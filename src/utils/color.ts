@@ -96,3 +96,38 @@ export function hslToHex(
     hueToChannel(p, q, hue - 1 / 3) * 255,
   );
 }
+
+/** 目で感じる明るさ (0から1) を求める */
+function getLuminance(hex: string): number {
+  const [red, green, blue] = hexToRgb(hex).map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045
+      ? value / 12.92
+      : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+/** 2色の明暗の差を、1から21の比で求める */
+function getContrast(firstHex: string, secondHex: string): number {
+  const first = getLuminance(firstHex);
+  const second = getLuminance(secondHex);
+  return (
+    (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)
+  );
+}
+
+/** 希望の色が読みにくければ、白か黒の読みやすいほうを選ぶ */
+export function pickReadableColor(
+  preferredHex: string,
+  behindHex: string,
+  minContrast: number,
+): string {
+  if (getContrast(preferredHex, behindHex) >= minContrast) {
+    return preferredHex;
+  }
+  return getContrast("#FFFFFF", behindHex) >=
+    getContrast("#000000", behindHex)
+    ? "#FFFFFF"
+    : "#000000";
+}

@@ -1,5 +1,9 @@
 import p5 from "p5";
-import { FRAME_RATE, JPEG_QUALITY } from "../constants/parameters";
+import {
+  FRAME_RATE,
+  JPEG_QUALITY,
+  NUMBER_FONT_FAMILY,
+} from "../constants/parameters";
 import type { SketchParameters } from "../types/sketch";
 import { CellPainter } from "./cellPainter";
 import { VideoRecorder } from "./recorder";
@@ -33,6 +37,11 @@ export class CrystalSketch {
     container: HTMLElement,
     private readonly callbacks: SketchCallbacks,
   ) {
+    // canvasは書体の読み込みを待たないので、先に頼んでおく
+    void document.fonts.load(
+      `700 16px ${NUMBER_FONT_FAMILY}`,
+      "0123456789",
+    );
     this.instance = new p5(this.defineSketch, container);
   }
 
